@@ -122,7 +122,7 @@ draw();refresh();if(!demo)setInterval(refresh,15000)
 #manager{width:min(630px,96%)}#manager select{font:inherit;background:white;border:1px solid #d9ccc6;color:inherit;width:100%;padding:10px;border-radius:9px}#manager button{background:#f7ede7;margin:4px 0}#manager .primary{background:#942e46}#details{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#faf5f0;border-radius:10px}#manager a{display:block;overflow-wrap:anywhere;color:#902f44}#manager [hidden]{display:none}#summary{margin:12px 0;color:#75283b;font-weight:bold;white-space:pre-line}#manager p{margin:8px 0;font-size:14px}
 </style>
 <dialog id="manager"><div class="row"><h2>오디션 일정 관리</h2><button onclick="$('manager').close()">닫기</button></div>
-<p id="msg" role="status"></p>
+<p id="msg" role="alert"></p>
 <form id="login"><label>관리자 이메일<input id="userEmail" required type="email" autocomplete="username"></label><label>비밀번호<input required type="password" id="pwd" autocomplete="current-password"></label><button class="primary">관리자 로그인</button></form>
 <div id="tools" hidden>
 <details style="margin:12px 0"><summary style="cursor:pointer;font-weight:bold">예약 운영 기준 한눈에 보기</summary><p><b> 운영 시간 </b><br> 매주 수요일 저녁 6시, 한국 시간 기준. 다섯째 수요일 포함 연 52회 </p><p><b> 선착순 </b><br> 한 날짜 한 기획사. 신청서가 서버에 먼저 저장된 순서로 확정 </p><p><b> 전용 링크 </b><br> 기획사당 한 링크. 담당자가 바뀌어도 같은 기획사로 관리. 주소를 전달받은 사람도 사용할 수 있으므로 유출 시 재발급 </p><p><b> 동시 예약 </b><br> 기획사당 방문 완료 전 일정 1건. 기존 예약이 있으면 다른 날짜 추가 신청 불가 </p><p><b> 재방문 </b><br> 방문 완료 처리 후 새 예약 가능. 실제 방문일 사이 최소 달력상 3개월. 1월 6일 방문 → 4월 6일 기준 → 4월 7일 수요일부터 가능 </p><p><b> 변경·취소 </b><br> 반드시 학원 담당자에게 요청. 기획사가 직접 변경하거나 취소할 수 없음 </p><p><b> 일정 변경 </b><br> 시간 변경, 빈 수요일로 이동, 두 기획사 일정 맞교환 가능. 변경은 취소 횟수에 포함하지 않음 </p><p><b> 취소 </b><br> 취소 시 해당 날짜가 다시 열리며 신청 정보와 첨부 자료는 삭제됨. 기획사명·예약일·취소 이력은 유지 </p><p><b> 반복 취소 </b><br> 누적 2회부터 직접 예약 제한. 관리자가 확인 후 제한 해제. 이후 추가 취소 시 재검토. 해제해도 이력 유지 </p><p><b> 예외 </b><br> 관리자는 협의된 일정에 한해 1건·3개월·반복 취소 제한과 별도로 직접 등록 가능. 날짜 중복 불가 </p><p><b> 첨부 </b><br> 진행 자료와 로고 모두 선택. 전체 6개, 합계 5MB. 이미지, PDF, 한글, 워드, 엑셀, 파워포인트, 로고용 AI·EPS 등 </p><p><b> 휴무 </b><br> 관리자 모드에서 빈 수요일 선택 → 이날 예약 닫기. 필요시 다시 열기 </p></details><details id="partnerPanel" style="background:#fbf4ef;padding:12px;border-radius:12px;margin:12px 0"><summary style="cursor:pointer;font-weight:bold">기획사 전용 링크 및 방문·취소 이력</summary>
@@ -157,16 +157,27 @@ async function manage(body){
 function clearFiles(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('downloads').replaceChildren()}
 $('manager').onclose=()=>{token='';records=[];partners=[];$('partner').replaceChildren();for(let k of ['linkBox','newPartner','priorDate'])$(k).value='';$('partnerDetails').textContent=$('log').textContent='';clearFiles();$('login').reset();$('details').textContent='';$('source').replaceChildren();$('targetDay').replaceChildren();$('summary').textContent='';$('otherName').textContent='';$('company').value='';$('tools').hidden=true}
 $('adminBtn').onclick=()=>{
- $('manager').showModal();$('login').hidden=demo;$('msg').textContent=demo?'미리보기 · 변경 내용은 새로고침하면 초기화됩니다.':'승인된 학원 관리자만 이용할 수 있습니다.'
+ $('msg').style.cssText='';$('manager').showModal();$('login').hidden=demo;$('msg').textContent=demo?'미리보기 · 변경 내용은 새로고침하면 초기화됩니다.':'승인된 학원 관리자만 이용할 수 있습니다.'
  if(demo)loadAdmin()
 }
 $('login').onsubmit=async e=>{
  e.preventDefault()
+ const btn=$('login').querySelector('button')
+ if(btn.disabled)return
+ btn.disabled=true;btn.textContent='로그인 확인 중…'
+ $('pwd').closest('label').after($('msg'))
+ $('msg').textContent='로그인 확인 중…'
+ $('msg').style.cssText='color:#a32032;font-weight:600;background:#fff0ed;padding:12px;border-radius:10px'
  try{
- let r=await fetch(URL_BASE+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('userEmail').value,password:$('pwd').value})})
- if(!r.ok)throw Error()
- let auth=await r.json();if(!$('manager').open)return;token=auth.access_token;await loadAdmin()
- }catch{$('msg').textContent='로그인 정보를 확인해 주세요.'}finally{$('pwd').value=''}
+ let r=await fetch(URL_BASE+'/auth/v1/token?grant_type=password',{signal:AbortSignal.timeout(15000),method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:$('userEmail').value.trim(),password:$('pwd').value})})
+ if(!r.ok){
+ let detail=await r.json().catch(()=>({}))
+ let reason=detail.error_code||detail.code
+ $('msg').textContent=reason==='invalid_credentials'||detail.msg==='Invalid login credentials'?'이메일 또는 비밀번호가 틀렸습니다. 다시 입력해 주세요.':reason==='email_not_confirmed'?'이메일 인증을 먼저 완료해 주세요.':r.status===429?'로그인 시도가 너무 많습니다. 잠시 후 다시 시도해 주세요.':'로그인 요청을 처리하지 못했습니다. 잠시 후 다시 시도해 주세요.'
+ return
+ }
+ let auth=await r.json();if(!$('manager').open)return;$('msg').style.cssText='';$('manager').insertBefore($('msg'),$('login'));$('pwd').value='';token=auth.access_token;await loadAdmin()
+ }catch{$('msg').textContent='로그인 서버에 연결할 수 없습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.'}finally{btn.disabled=false;btn.textContent='관리자 로그인';if(!$('login').hidden&&$('manager').open){$('pwd').focus();$('pwd').select()}}
 }
 async function loadAdmin(preferred=src()){
  try{
