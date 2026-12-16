@@ -306,4 +306,38 @@ async function partnerAction(op){
 }
 for(let op of ['prior','approve','rotate','finish','history','invite'])$(op==='invite'?'issue':op).onclick=()=>partnerAction(op)
 </script>
+<dialog id="recover"><form id="resetForm">
+<div class="row"><h2>관리자 비밀번호 재설정</h2><button type="button" onclick="$('recover').close()">닫기</button></div>
+<p id="resetInfo" role="alert">오디션 예약 관리에 사용할 새 비밀번호를 입력해 주세요.</p>
+<div id="resetFields"><label>새 비밀번호 (8자 이상)<input id="newPwd" type="password" required minlength="8" autocomplete="new-password"></label>
+<label>새 비밀번호 확인<input id="repeatPwd" type="password" required minlength="8" autocomplete="new-password"></label>
+<button class="primary" id="changePwd">새 비밀번호 저장</button></div></form></dialog>
+<script>
+(()=>{
+ if(demo)return
+ const params=new URLSearchParams(location.hash.slice(1))
+ if(params.get('type')!=='recovery'&&!params.has('error_code'))return
+ let key=params.get('type')==='recovery'?params.get('access_token'):null
+ history.replaceState(null,'',location.pathname+location.search)
+ const dlg=$('recover'),msg=$('resetInfo'),btn=$('changePwd')
+ function expired(){msg.textContent='복구 링크가 만료되었거나 이미 사용되었습니다. 새 메일을 요청해 주세요.';$('resetFields').hidden=true}
+ dlg.onclose=()=>{key=null;$('resetForm').reset()}
+ if(!key)expired()
+ dlg.showModal()
+ $('resetForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(!key||btn.disabled)return
+ if($('newPwd').value!==$('repeatPwd').value){msg.textContent='두 비밀번호가 일치하지 않습니다.';return}
+ btn.disabled=true;msg.textContent='저장 중…'
+ try{
+ const response=await fetch(URL_BASE+'/auth/v1/user',{method:'PUT',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({password:$('newPwd').value}),signal:AbortSignal.timeout(20000)})
+ if(!response.ok){
+ if([401,403].includes(response.status))return expired()
+ msg.textContent=response.status===429?'잠시 후 다시 시도해 주세요.':'이전과 다른 비밀번호를 8자 이상으로 입력해 주세요.';return
+ }
+ key=null;$('resetForm').reset();dlg.close();$('adminBtn').click();$('msg').textContent='변경되었습니다. 새 비밀번호로 로그인해 주세요.'
+ }catch{msg.textContent='연결 상태를 확인한 후 다시 시도해 주세요.'}finally{btn.disabled=false}
+ }
+})()
+</script>
 </html>
