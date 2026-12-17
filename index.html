@@ -35,7 +35,7 @@ dialog{width:min(590px,95%);max-height:92dvh;padding:22px}dialog::backdrop{backd
 <aside><small><span>WEDNESDAY</span></small><h2 id="count"></h2><div id="slots"></div><button class="primary" id="book">날짜를 선택해 주세요</button></aside></article>
 <footer id="note"></footer><address style="border-top:1px solid #e4d7ca;margin-top:24px;padding-top:20px;text-align:center;font-style:normal;color:#705851;font-size:14px"><strong style="color:#32232a">베스트보컬&댄스</strong><br>경기도 용인시 수지구 광교중앙로 308 <b>S타워 6층</b><br>대표전화 <a href="tel:0312157770" style="color:#902f44;font-weight:700;display:inline-block;padding:7px 2px;text-underline-offset:3px">031-215-7770</a></address><center><button id="adminBtn" style="background:none;font-size:13px;color:#705851">관리자 모드</button></center></main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="title"></h2><button type="button" id="closeBtn" aria-label="닫기">✕</button></div>
-<strong>수요일 오후 6시 · 기본 시작 시간</strong><div class="fields"><label>기획사명<input required maxlength="80" id="agencyField" readonly name="agency"></label><label>담당자 성함<input required maxlength="50" name="person"></label><label>연락처<input required type="tel" pattern="[0-9 +\-]{8,22}" name="phone"></label><label>이메일<input required type="email" maxlength="160" name="email"></label></div>
+<strong>수요일 · 예약 시 기본 오후 6시 (시간 변경은 학원 문의)</strong><div class="fields"><label>기획사명<input required maxlength="80" id="agencyField" readonly name="agency"></label><label>담당자 성함<input required maxlength="50" name="person"></label><label>연락처<input required type="tel" pattern="[0-9 +\-]{8,22}" name="phone"></label><label>이메일<input required type="email" maxlength="160" name="email"></label></div>
 <div id="materials">
 <label for="guide">오디션 진행 안내 <span style="color:#785e55;font-weight:400"> · 선택</span></label>
 <p>지원 연령, 준비 곡, 보컬·댄스 선택 방식 등을 적어 주세요. 별도 안내문이나 지원서가 있으시면 아래에 첨부해 주세요.</p>
@@ -94,7 +94,7 @@ function displayDay(d){
  return el.outerHTML
 }
 function displayTime(d){
- let x=calendarNames[d],t=x?x.time:'18:00'
+ let x=calendarNames[d];if(!x)return '<time aria-label="시간 미정">00:00</time>';let t=x.time
  if(!t)return ''
  let h=Number(t.slice(0,2))
  return '<time>'+(h>=12?'오후 ':'오전 ')+(h%12||12)+t.slice(2,5)+'</time>'
@@ -189,7 +189,7 @@ draw();refresh();if(!demo)setInterval(refresh,15000)
 <p id="msg" role="alert"></p>
 <form id="login"><label>관리자 이메일<input id="userEmail" required type="email" autocomplete="username"></label><label>비밀번호<input required type="password" id="pwd" autocomplete="current-password"></label><button class="primary">관리자 로그인</button></form>
 <div id="tools" hidden><details><summary id="requestCount">담당자 승인</summary><div id="requests"></div></details>
-<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:bold">예약 운영 기준 한눈에 보기</summary><p><b> 운영 시간 </b><br> 매주 수요일 저녁 6시~7시 시작, 신규 예약 기본 6시, 한국 시간 기준. 다섯째 수요일 포함 연 52회 </p><p><b> 선착순 </b><br> 한 날짜 한 기획사. 신청서가 서버에 먼저 저장된 순서로 확정 </p><p><b> 공통 주소 </b><br> 담당자 소속 확인 후 기존 기획사에 연결해 승인합니다. </p><p><b> 동시 예약 </b><br> 기획사당 방문 완료 전 일정 1건. 기존 예약이 있으면 다른 날짜 추가 신청 불가 </p><p><b> 재방문 </b><br> 방문 완료 처리 후 새 예약 가능. 실제 방문일 사이 최소 달력상 3개월. 1월 6일 방문 → 4월 6일 기준 → 4월 7일 수요일부터 가능 </p><p><b> 변경·취소 </b><br> 반드시 학원 담당자에게 요청. 기획사가 직접 변경하거나 취소할 수 없음 </p><p><b> 일정 변경 </b><br> 시간 변경, 빈 수요일로 이동, 두 기획사 일정 맞교환 가능. 변경은 취소 횟수에 포함하지 않음 </p><p><b> 취소 </b><br> 취소 시 해당 날짜가 다시 열리며 신청 정보와 첨부 자료는 삭제됨. 기획사명·예약일·취소 이력은 유지 </p><p><b> 반복 취소 </b><br> 누적 2회부터 직접 예약 제한. 관리자가 확인 후 제한 해제. 이후 추가 취소 시 재검토. 해제해도 이력 유지 </p><p><b> 예외 </b><br> 관리자는 협의된 일정에 한해 1건·3개월·반복 취소 제한과 별도로 직접 등록 가능. 날짜 중복 불가 </p><p><b> 첨부 </b><br> 진행 자료와 로고 모두 선택. 전체 6개, 합계 5MB. 이미지, PDF, 한글, 워드, 엑셀, 파워포인트, 로고용 AI·EPS 등 </p><p><b> 휴무 </b><br> 관리자 모드에서 빈 수요일 선택 → 이날 예약 닫기. 필요시 다시 열기 </p></details><details id="partnerPanel" style="background:#fbf4ef;padding:12px;border-radius:12px;margin:12px 0"><summary style="cursor:pointer;font-weight:bold">기획사 로고 및 방문·취소 이력</summary>
+<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:bold">예약 운영 기준 한눈에 보기</summary><p><b> 운영 시간 </b><br> 매주 수요일 저녁 6시~7시 시작, 미예약 00:00 표시 · 신규 예약 기본 오후 6시, 한국 시간 기준. 다섯째 수요일 포함 연 52회 </p><p><b> 선착순 </b><br> 한 날짜 한 기획사. 신청서가 서버에 먼저 저장된 순서로 확정 </p><p><b> 공통 주소 </b><br> 담당자 소속 확인 후 기존 기획사에 연결해 승인합니다. </p><p><b> 동시 예약 </b><br> 기획사당 방문 완료 전 일정 1건. 기존 예약이 있으면 다른 날짜 추가 신청 불가 </p><p><b> 재방문 </b><br> 방문 완료 처리 후 새 예약 가능. 실제 방문일 사이 최소 달력상 3개월. 1월 6일 방문 → 4월 6일 기준 → 4월 7일 수요일부터 가능 </p><p><b> 변경·취소 </b><br> 반드시 학원 담당자에게 요청. 기획사가 직접 변경하거나 취소할 수 없음 </p><p><b> 일정 변경 </b><br> 시간 변경, 빈 수요일로 이동, 두 기획사 일정 맞교환 가능. 변경은 취소 횟수에 포함하지 않음 </p><p><b> 취소 </b><br> 취소 시 해당 날짜가 다시 열리며 신청 정보와 첨부 자료는 삭제됨. 기획사명·예약일·취소 이력은 유지 </p><p><b> 반복 취소 </b><br> 누적 2회부터 직접 예약 제한. 관리자가 확인 후 제한 해제. 이후 추가 취소 시 재검토. 해제해도 이력 유지 </p><p><b> 예외 </b><br> 관리자는 협의된 일정에 한해 1건·3개월·반복 취소 제한과 별도로 직접 등록 가능. 날짜 중복 불가 </p><p><b> 첨부 </b><br> 진행 자료와 로고 모두 선택. 전체 6개, 합계 5MB. 이미지, PDF, 한글, 워드, 엑셀, 파워포인트, 로고용 AI·EPS 등 </p><p><b> 휴무 </b><br> 관리자 모드에서 빈 수요일 선택 → 이날 예약 닫기. 필요시 다시 열기 </p></details><details id="partnerPanel" style="background:#fbf4ef;padding:12px;border-radius:12px;margin:12px 0"><summary style="cursor:pointer;font-weight:bold">기획사 로고 및 방문·취소 이력</summary>
 <label>기획사 선택<select id="partner"></select></label>
 <div id="partnerDetails" style="white-space:pre-line"></div>
 <label>신규 기획사명<input id="newPartner" maxlength="80" placeholder="등록 전 기존 명칭을 확인하세요"></label>
