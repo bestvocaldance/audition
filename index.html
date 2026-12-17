@@ -6,13 +6,36 @@
 dialog{width:min(590px,95%);max-height:92dvh;padding:22px}dialog::backdrop{backdrop-filter:blur(4px)}.fields{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.fields label{margin:6px 0}textarea{width:100%;font:inherit;resize:vertical;border:1px solid #e1d5cb;padding:10px;border-radius:10px;margin-top:6px}#materials{background:#f9f2ea;padding:15px;border-radius:15px;margin:12px 0}#materials label{font-weight:700;margin:0}#materials p{font-size:13px;margin:4px 0 8px}.upload{border-top:1px solid #e6d8cb;padding-top:10px;margin-top:10px}.upload button{color:#922d43;padding:6px 11px;font-size:13px;flex-shrink:0}.file{font-size:13px;overflow-wrap:anywhere;margin:5px 0}.file img{width:54px;height:45px;object-fit:contain;background:#e3d8d2;border-radius:6px}.file div{flex:1}#warning{color:#ad3434;font-size:13px}dialog input{min-width:0}dialog .row{font-size:14px}@media(max-width:480px){dialog{padding:15px}.fields{grid-template-columns:1fr}}
 </style>
 <header><nav><div style="display:flex;align-items:center;font-weight:600"><img alt="" style="height:36px;width:36px;object-fit:contain;margin-right:10px" src="data:image/png;base64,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">베스트<span>보컬&댄스</span></div><small>AUDITION · 2027</small></nav></header>
-<main><h1>기획사 내방 오디션 예약</h1><p>신인개발팀 담당자님, 희망하시는 내방 오디션 날짜를 선택해 주세요.<br>오디션은 <strong>수요일 오후 6시</strong>에만 예약하실 수 있으며, 날짜별로 한 기획사씩 선착순으로 확정됩니다.<br><span style="color:#705851;font-size:14px;display:inline-block;margin-top:8px">※ 시간 조정이 필요하시면 학원 오디션 담당자에게 직접 문의해 주세요.</span></p>
+<main><h1>기획사 내방 오디션 예약</h1><p>신인개발팀 담당자님, 희망하시는 내방 오디션 날짜를 선택해 주세요.<br>오디션은 <strong>매주 수요일 저녁 6시에서 7시 사이</strong>에 시작하며, 날짜별로 한 기획사씩 선착순으로 확정됩니다.<br><span style="color:#705851;font-size:14px;display:inline-block;margin-top:8px">※ 시간 조정이 필요하시면 학원 오디션 담당자에게 직접 문의해 주세요.</span></p>
 <details style="background:white;padding:12px 16px;border-radius:12px;margin-bottom:12px"><summary style="cursor:pointer;font-weight:bold">예약 및 변경·취소 안내</summary>
-<ul style="padding-left:18px;line-height:1.9"><li>기획사별 전용 링크로 한 번에 한 일정만 예약하실 수 있습니다.</li><li>학원에서 방문 완료를 확인한 뒤, 이전 방문일로부터 3개월이 지난 수요일부터 다시 방문하실 수 있습니다.</li><li>예약 변경 및 취소는 반드시 학원 담당자에게 요청해 주세요. <a href="tel:0312157770">031-215-7770</a></li></ul></details><div id="elig" style="color:#902f44;font-weight:700;margin-bottom:8px"></div><div id="status" role="status"></div><div id="months"></div><article><section><div class="row"><h2 id="month"></h2><div><button class="arrow" id="prev" aria-label="이전 달">‹</button> <button class="arrow" id="next" aria-label="다음 달">›</button></div></div><div id="grid"></div><footer>오디션은 매주 수요일 저녁 6시에 진행됩니다.</footer></section>
+<ul style="padding-left:18px;line-height:1.9"><li>기획사당 한 번에 한 일정만 예약하실 수 있습니다.</li><li>학원에서 방문 완료를 확인한 뒤, 이전 방문일로부터 3개월이 지난 수요일부터 다시 방문하실 수 있습니다.</li><li>예약 변경 및 취소는 반드시 학원 담당자에게 요청해 주세요. <a href="tel:0312157770">031-215-7770</a></li></ul></details><div id="elig" style="color:#902f44;font-weight:700;margin-bottom:8px"></div><style>
+#grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+#grid button{min-width:0;height:auto;min-height:58px;overflow-wrap:anywhere;padding:4px 0}
+#grid em b{font-size:clamp(10px,2.6vw,13px);color:#503741;padding:0;line-height:1.3}
+#grid em img,#slots img{display:block;width:46px;max-width:90%;height:20px;object-fit:contain;margin:2px auto;background:white;border-radius:4px}
+#slots button:disabled{opacity:1;color:#f8e6ed;background:#ffffff0b;border-color:#ffffff30}
+#slots button:disabled span{color:#f6d3de}
+#slots button:enabled{background:#ffdab7;color:#702810;border-color:#ffc596}
+#slots button:enabled span{color:inherit}
+#slots button.active{background:#ffb16e;color:#431829}
+#slots time{display:block;font-size:13px;font-weight:500}
+#slots span{overflow-wrap:anywhere;min-width:0}
+#account{background:#f4e3db;color:#722d42;margin-bottom:12px}
+#entry button{margin:5px 0}
+#feedback{color:#92243c}
+</style>
+<button id="account"></button>
+<dialog id="entry"><div class="row"><h2>기획사 담당자</h2><button onclick="$('entry').close()">닫기</button></div>
+<form id="contact"><div id="extra" hidden><label>기획사명<input id="agencyName" maxlength="80"></label><label>담당자 연락처<input type="tel" maxlength="25" id="contactPhone"></label>
+<p>학원에서 소속 확인 후 승인합니다. 확정 시 기획사명과 시간이 달력에 공개됩니다.</p></div>
+<label>업무 이메일<input type="email" required autocomplete="username" id="contactEmail"></label>
+<label>비밀번호 (8자 이상)<input type="password" required minlength="8" autocomplete="current-password" id="contactPass"></label>
+<div role="status" id="feedback"></div><button id="enterBtn" class="primary">로그인</button></form><button id="switchMode">처음이신가요? 담당자 등록</button></dialog>
+<div id="status"  role="status"></div><div id="months"></div><article><section><div class="row"><h2 id="month"></h2><div><button class="arrow" id="prev" aria-label="이전 달">‹</button> <button class="arrow" id="next" aria-label="다음 달">›</button></div></div><div id="grid"></div><footer>오디션은 매주 수요일 저녁 6시에서 7시 사이에 시작합니다.</footer></section>
 <aside><small><span>WEDNESDAY</span></small><h2 id="count"></h2><div id="slots"></div><button class="primary" id="book">날짜를 선택해 주세요</button></aside></article>
 <footer id="note"></footer><address style="border-top:1px solid #e4d7ca;margin-top:24px;padding-top:20px;text-align:center;font-style:normal;color:#705851;font-size:14px"><strong style="color:#32232a">베스트보컬&댄스</strong><br>경기도 용인시 수지구 광교중앙로 308 <b>S타워 6층</b><br>대표전화 <a href="tel:0312157770" style="color:#902f44;font-weight:700;display:inline-block;padding:7px 2px;text-underline-offset:3px">031-215-7770</a></address><center><button id="adminBtn" style="background:none;font-size:13px;color:#705851">관리자 모드</button></center></main>
 <dialog id="modal"><form id="form"><div class="row"><h2 id="title"></h2><button type="button" id="closeBtn" aria-label="닫기">✕</button></div>
-<strong>수요일 오후 6시</strong><div class="fields"><label>기획사명<input required maxlength="80" id="agencyField" readonly name="agency"></label><label>담당자 성함<input required maxlength="50" name="person"></label><label>연락처<input required type="tel" pattern="[0-9 +\-]{8,22}" name="phone"></label><label>이메일<input required type="email" maxlength="160" name="email"></label></div>
+<strong>수요일 오후 6시 · 기본 시작 시간</strong><div class="fields"><label>기획사명<input required maxlength="80" id="agencyField" readonly name="agency"></label><label>담당자 성함<input required maxlength="50" name="person"></label><label>연락처<input required type="tel" pattern="[0-9 +\-]{8,22}" name="phone"></label><label>이메일<input required type="email" maxlength="160" name="email"></label></div>
 <div id="materials">
 <label for="guide">오디션 진행 안내 <span style="color:#785e55;font-weight:400"> · 선택</span></label>
 <p>지원 연령, 준비 곡, 보컬·댄스 선택 방식 등을 적어 주세요. 별도 안내문이나 지원서가 있으시면 아래에 첨부해 주세요.</p>
@@ -62,11 +85,25 @@ function encode({k,f}){return new Promise((resolve,reject)=>{
 })}
 const URL_BASE='https://rhuewpmaurerttbnwetd.supabase.co',PUBLIC_KEY='sb_publishable_r7s17FoVG6IBMtFQz5IyRA_eK1TGuYy'
 const demo=!URL_BASE,$=id=>document.getElementById(id),pad=x=>String(x).padStart(2,'0')
-const code=new URLSearchParams(location.hash.slice(1)).get('invite')
+let code=null,calendarNames={},wanted=''
+function displayDay(d){
+ let x=calendarNames[d],el=document.createElement('b')
+ if(!x)return '종료'
+ el.textContent=x.name
+ if(x.logo){let img=new Image();img.src=x.logo;img.alt='';el.prepend(img)}
+ return el.outerHTML
+}
+function displayTime(d){
+ let x=calendarNames[d],t=x?x.time:'18:00'
+ if(!t)return ''
+ let h=Number(t.slice(0,2))
+ return '<time>'+(h>=12?'오후 ':'오전 ')+(h%12||12)+t.slice(2,5)+'</time>'
+}
 let access=demo?{agency:'미리보기 기획사'}:null
 function permitted(d){return access&&!access.review&&!access.active&&(!access.earliest||d>=access.earliest)&&new Date(d+'T18:00:00+09:00')>new Date()}
 function accessText(){
- $('elig').textContent=!access?'예약하려면 학원에서 보내드린 기획사 전용 링크를 이용해 주세요.':access.agency+' · '+(access.active?'기존 예약 '+access.active+' · 변경·취소는 학원에 문의해 주세요.':access.review?'예약 전 학원 담당자 확인이 필요합니다.':access.earliest?access.earliest+' 이후 방문 가능':'예약 가능')
+ $('account').textContent=access?'로그아웃':'기획사 로그인 · 담당자 등록'
+ $('elig').textContent=!access?'처음 방문하셨다면 담당자 등록 후 학원 승인을 받아 주세요.':access.agency+' · '+(access.active?'기존 예약 '+access.active+' · 변경·취소는 학원에 문의해 주세요.':access.review?'예약 전 학원 담당자 확인이 필요합니다.':access.earliest?access.earliest+' 이후 방문 가능':'예약 가능')
 }
 let m=0,selected='',busy=false,blocked=demo?[]:null
 const today=()=>new Date(Date.now()+32400000).toISOString().slice(0,10)
@@ -76,27 +113,54 @@ function draw(){accessText()
  $('month').textContent='2027년 '+(m+1)+'월';$('prev').disabled=!m;$('next').disabled=m===11
  let grid=[...'일월화수목금토'].map(x=>'<b>'+x+'</b>').join('')+'<i></i>'.repeat(new Date(2027,m,1).getDay()),slots='',n=0,total=0
  for(let i=1;i<=new Date(2027,m+1,0).getDate();i++){
- let d='2027-'+pad(m+1)+'-'+pad(i),wed=new Date(2027,m,i).getDay()===3,free=wed&&blocked&&!blocked.includes(d)&&new Date(d+'T18:00:00+09:00')>new Date(),ok=free&&permitted(d),label=ok?'예약 가능':free?(!access?'빈 일정':'제한'):blocked?'마감':'확인 중',attr=ok?'onclick="pick(\''+d+'\')"':'disabled'
+ let d='2027-'+pad(m+1)+'-'+pad(i),wed=new Date(2027,m,i).getDay()===3,free=wed&&blocked&&!blocked.includes(d)&&new Date(d+'T18:00:00+09:00')>new Date(),ok=free&&permitted(d),label=ok?'예약 가능':free?(!access?'예약 가능':'제한'):blocked?displayDay(d):'확인 중',attr=ok||(!access&&free)?'onclick="pick(\''+d+'\')"':'disabled'
  if(wed)total++;if(ok||(!access&&free))n++
  grid+='<button '+attr+' class="'+(wed?(ok||(!access&&free))?selected===d?'selected':'open':'closed':'')+'">'+i+(wed?'<em>'+label+'</em>':'')+'</button>'
- if(wed)slots+='<button '+attr+' class="row '+(selected===d?'active':'')+'">'+(m+1)+'월 '+i+'일 (수)<span>'+(selected===d?'✓ 선택됨':label)+'</span></button>'
+ if(wed)slots+='<button '+attr+' class="row '+(selected===d?'active':'')+'">'+(m+1)+'월 '+i+'일 (수)'+(blocked?displayTime(d):'')+'<span>'+(selected===d?'✓ 선택됨':label)+'</span></button>'
  }
- $('grid').innerHTML=grid;$('slots').innerHTML=slots;$('count').textContent=blocked?(access?'예약 가능 ':'빈 일정 ')+n+'일 / '+total+'일':'일정 확인 중'
- $('book').disabled=!selected||busy;$('book').textContent=selected?Number(selected.slice(-2))+'일 예약하기 →':!access?'전용 링크로 접속해 주세요':'날짜를 선택해 주세요'
+ $('grid').innerHTML=grid;$('slots').innerHTML=slots;$('count').textContent=blocked?(access?'예약 가능 ':'예약 가능 ')+n+'일 / '+total+'일':'일정 확인 중'
+ $('book').disabled=(!!access&&!selected)||busy;$('book').textContent=selected?Number(selected.slice(-2))+'일 예약하기 →':!access?'기획사 로그인 후 예약하기':'날짜를 선택해 주세요'
 }
-function pick(d){selected=d;draw()}
+function pick(d){if(!access){wanted=d;$('entry').showModal();return}selected=d;draw()}
 $('prev').onclick=()=>change(m-1);$('next').onclick=()=>change(m+1)
 $('closeBtn').onclick=()=>$('modal').close()
-$('book').onclick=()=>{if(!permitted(selected))return;$('agencyField').value=access.agency;$('title').textContent=selected;$('modal').showModal();$('modal').scrollTop=0}
+$('book').onclick=()=>{if(!access)return $('entry').showModal();if(!permitted(selected))return;$('agencyField').value=access.agency;$('title').textContent=selected;$('modal').showModal();$('modal').scrollTop=0}
 async function rpc(name,data={}){
  let r=await fetch(URL_BASE+'/rest/v1/rpc/'+name,{method:'POST',headers:{apikey:PUBLIC_KEY,'Content-Type':'application/json'},body:JSON.stringify(data),cache:'no-store',signal:AbortSignal.timeout(45000)})
  if(!r.ok)throw Error();return r.json()
 }
 let generation=0
+function mode(reg){
+ $('extra').hidden=!reg
+ $('agencyName').required=$('contactPhone').required=reg
+ $('contactPass').autocomplete=reg?'new-password':'current-password'
+ $('enterBtn').textContent=reg?'승인 요청':'로그인'
+ $('switchMode').textContent=reg?'로그인으로 돌아가기':'처음이신가요? 담당자 등록'
+ $('feedback').textContent=''
+}
+$('switchMode').onclick=()=>mode($('extra').hidden)
+$('account').onclick=()=>{
+ if(!access)return $('entry').showModal()
+ code=access=null;selected='';$('form').reset();attachments=[];listFiles();$('status').textContent='';draw();refresh()
+}
+$('entry').onclose=()=>{wanted='';$('contact').reset();mode(false)}
+$('contact').onsubmit=async e=>{
+ e.preventDefault()
+ let data={email_in:$('contactEmail').value.trim(),password_in:$('contactPass').value}
+ if(!$('extra').hidden)Object.assign(data,{agency_in:$('agencyName').value.trim(),phone_in:$('contactPhone').value.trim()})
+ $('enterBtn').disabled=true
+ try{
+ let x=await rpc('aud_contact',data)
+ if(!$('entry').open)return
+ if(x.code){code=x.code;await refresh();if(access){selected=wanted&&permitted(wanted)&&!blocked.includes(wanted)?wanted:'';$('entry').close();draw();return}throw Error()}
+ if(x==='received'){mode(false);$('contactPass').value=''}
+ $('feedback').textContent=({received:'신규 이메일은 승인 대기 상태입니다. 기존 계정은 로그인해 주세요.',pending:'학원 승인 대기 중입니다.',disabled:'학원에 문의해 주세요.',invalid:'입력 정보와 비밀번호 길이(최대 72바이트)를 확인해 주세요.'})[x]||'이메일 또는 비밀번호를 확인해 주세요. 5회 오류 시 10분 후 다시 시도해 주세요.'
+ }catch{$('feedback').textContent='연결을 확인한 뒤 다시 시도해 주세요.'}finally{$('enterBtn').disabled=false}
+}
 async function refresh(){
  if(demo||busy)return
  let g=++generation
- try{let [a,info]=await Promise.all([rpc('aud_closed'),code&&/^[a-f0-9-]{36}$/i.test(code)?rpc('aud_access',{code}):null]);if(g!==generation)return;blocked=a;access=info;if(a.includes(selected)||!permitted(selected))selected='';$('note').textContent='최근 확인 '+new Date().toLocaleTimeString()}
+ try{let [a,info]=await Promise.all([rpc('aud_calendar'),code&&/^[a-f0-9-]{36}$/i.test(code)?rpc('aud_access',{code}):null]);if(g!==generation)return;calendarNames=a;blocked=Object.keys(a);access=info;if(blocked.includes(selected)||!permitted(selected))selected='';$('note').textContent='최근 확인 '+new Date().toLocaleTimeString()}
  catch{if(g!==generation)return;blocked=null;selected='';$('note').textContent='연결을 확인해 주세요. 15초 후 다시 시도합니다.'}draw()
 }
 $('form').onsubmit=async e=>{
@@ -124,14 +188,14 @@ draw();refresh();if(!demo)setInterval(refresh,15000)
 <dialog id="manager"><div class="row"><h2>오디션 일정 관리</h2><button onclick="$('manager').close()">닫기</button></div>
 <p id="msg" role="alert"></p>
 <form id="login"><label>관리자 이메일<input id="userEmail" required type="email" autocomplete="username"></label><label>비밀번호<input required type="password" id="pwd" autocomplete="current-password"></label><button class="primary">관리자 로그인</button></form>
-<div id="tools" hidden>
-<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:bold">예약 운영 기준 한눈에 보기</summary><p><b> 운영 시간 </b><br> 매주 수요일 저녁 6시, 한국 시간 기준. 다섯째 수요일 포함 연 52회 </p><p><b> 선착순 </b><br> 한 날짜 한 기획사. 신청서가 서버에 먼저 저장된 순서로 확정 </p><p><b> 전용 링크 </b><br> 기획사당 한 링크. 담당자가 바뀌어도 같은 기획사로 관리. 주소를 전달받은 사람도 사용할 수 있으므로 유출 시 재발급 </p><p><b> 동시 예약 </b><br> 기획사당 방문 완료 전 일정 1건. 기존 예약이 있으면 다른 날짜 추가 신청 불가 </p><p><b> 재방문 </b><br> 방문 완료 처리 후 새 예약 가능. 실제 방문일 사이 최소 달력상 3개월. 1월 6일 방문 → 4월 6일 기준 → 4월 7일 수요일부터 가능 </p><p><b> 변경·취소 </b><br> 반드시 학원 담당자에게 요청. 기획사가 직접 변경하거나 취소할 수 없음 </p><p><b> 일정 변경 </b><br> 시간 변경, 빈 수요일로 이동, 두 기획사 일정 맞교환 가능. 변경은 취소 횟수에 포함하지 않음 </p><p><b> 취소 </b><br> 취소 시 해당 날짜가 다시 열리며 신청 정보와 첨부 자료는 삭제됨. 기획사명·예약일·취소 이력은 유지 </p><p><b> 반복 취소 </b><br> 누적 2회부터 직접 예약 제한. 관리자가 확인 후 제한 해제. 이후 추가 취소 시 재검토. 해제해도 이력 유지 </p><p><b> 예외 </b><br> 관리자는 협의된 일정에 한해 1건·3개월·반복 취소 제한과 별도로 직접 등록 가능. 날짜 중복 불가 </p><p><b> 첨부 </b><br> 진행 자료와 로고 모두 선택. 전체 6개, 합계 5MB. 이미지, PDF, 한글, 워드, 엑셀, 파워포인트, 로고용 AI·EPS 등 </p><p><b> 휴무 </b><br> 관리자 모드에서 빈 수요일 선택 → 이날 예약 닫기. 필요시 다시 열기 </p></details><details id="partnerPanel" style="background:#fbf4ef;padding:12px;border-radius:12px;margin:12px 0"><summary style="cursor:pointer;font-weight:bold">기획사 전용 링크 및 방문·취소 이력</summary>
+<div id="tools" hidden><details><summary id="requestCount">담당자 승인</summary><div id="requests"></div></details>
+<details style="margin:12px 0"><summary style="cursor:pointer;font-weight:bold">예약 운영 기준 한눈에 보기</summary><p><b> 운영 시간 </b><br> 매주 수요일 저녁 6시~7시 시작, 신규 예약 기본 6시, 한국 시간 기준. 다섯째 수요일 포함 연 52회 </p><p><b> 선착순 </b><br> 한 날짜 한 기획사. 신청서가 서버에 먼저 저장된 순서로 확정 </p><p><b> 공통 주소 </b><br> 담당자 소속 확인 후 기존 기획사에 연결해 승인합니다. </p><p><b> 동시 예약 </b><br> 기획사당 방문 완료 전 일정 1건. 기존 예약이 있으면 다른 날짜 추가 신청 불가 </p><p><b> 재방문 </b><br> 방문 완료 처리 후 새 예약 가능. 실제 방문일 사이 최소 달력상 3개월. 1월 6일 방문 → 4월 6일 기준 → 4월 7일 수요일부터 가능 </p><p><b> 변경·취소 </b><br> 반드시 학원 담당자에게 요청. 기획사가 직접 변경하거나 취소할 수 없음 </p><p><b> 일정 변경 </b><br> 시간 변경, 빈 수요일로 이동, 두 기획사 일정 맞교환 가능. 변경은 취소 횟수에 포함하지 않음 </p><p><b> 취소 </b><br> 취소 시 해당 날짜가 다시 열리며 신청 정보와 첨부 자료는 삭제됨. 기획사명·예약일·취소 이력은 유지 </p><p><b> 반복 취소 </b><br> 누적 2회부터 직접 예약 제한. 관리자가 확인 후 제한 해제. 이후 추가 취소 시 재검토. 해제해도 이력 유지 </p><p><b> 예외 </b><br> 관리자는 협의된 일정에 한해 1건·3개월·반복 취소 제한과 별도로 직접 등록 가능. 날짜 중복 불가 </p><p><b> 첨부 </b><br> 진행 자료와 로고 모두 선택. 전체 6개, 합계 5MB. 이미지, PDF, 한글, 워드, 엑셀, 파워포인트, 로고용 AI·EPS 등 </p><p><b> 휴무 </b><br> 관리자 모드에서 빈 수요일 선택 → 이날 예약 닫기. 필요시 다시 열기 </p></details><details id="partnerPanel" style="background:#fbf4ef;padding:12px;border-radius:12px;margin:12px 0"><summary style="cursor:pointer;font-weight:bold">기획사 로고 및 방문·취소 이력</summary>
 <label>기획사 선택<select id="partner"></select></label>
 <div id="partnerDetails" style="white-space:pre-line"></div>
 <label>신규 기획사명<input id="newPartner" maxlength="80" placeholder="등록 전 기존 명칭을 확인하세요"></label>
 <button id="issue">기획사 등록</button>
-<div id="privateTools"><label>전용 링크<input id="linkBox" readonly></label>
-<button id="copyLink">주소 복사</button> <button id="rotate">기존 링크 폐기 후 재발급</button>
+<div id="privateTools"><label>공개용 로고 (PNG · JPG · WebP)<input id="badgeFile" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="publishBadge">로고 공개</button> <button id="hideBadge">로고 내리기</button><label>공통 예약 주소<input id="linkBox" readonly></label>
+<button id="copyLink">주소 복사</button> <button hidden id="rotate">기존 링크 폐기 후 재발급</button>
 <label>이전 방문일<input type="date" id="priorDate"></label><button id="prior">이전 방문일 반영</button> <button id="approve">예약 제한 해제</button><button id="history">기록 보기</button>
 <div id="log" style="white-space:pre-line"></div></div></details>
 <label>관리할 수요일<select id="source"></select></label>
@@ -148,14 +212,14 @@ draw();refresh();if(!demo)setInterval(refresh,15000)
 let token='',records=[],testRows=[],urls=[]
 const days=Array.from({length:52},(_,i)=>new Date(Date.UTC(2027,0,6+i*7)).toISOString().slice(0,10))
 const findRow=d=>records.find(r=>r.slot===d),src=()=>$('source').value,dst=()=>$('targetDay').value
-const clock=r=>r?.starts?.slice(0,5)||'18:00',desc=d=>{let r=findRow(d);return d+' (수) · '+(r?r.closed?'휴무':clock(r)+' '+r.agency:'예약 가능')}
-async function manage(body){
- let res=await fetch(URL_BASE+'/rest/v1/rpc/aud_manage',{method:'POST',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)})
+const clock=r=>r?.starts?.slice(0,5)||'18:00',desc=d=>{let r=findRow(d);return d+' (수) · '+(r?r.closed?(r.agency==='월말평가'?r.agency:'휴무'):clock(r)+' '+r.agency:'예약 가능')}
+async function manage(body,method='aud_manage'){
+ let res=await fetch(URL_BASE+'/rest/v1/rpc/'+method,{method:'POST',headers:{apikey:PUBLIC_KEY,Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)})
  if(!res.ok)throw Error()
  return res.json()
 }
 function clearFiles(){urls.forEach(u=>URL.revokeObjectURL(u));urls=[];$('downloads').replaceChildren()}
-$('manager').onclose=()=>{token='';records=[];partners=[];$('partner').replaceChildren();for(let k of ['linkBox','newPartner','priorDate'])$(k).value='';$('partnerDetails').textContent=$('log').textContent='';clearFiles();$('login').reset();$('details').textContent='';$('source').replaceChildren();$('targetDay').replaceChildren();$('summary').textContent='';$('otherName').textContent='';$('company').value='';$('tools').hidden=true}
+$('manager').onclose=()=>{$('requests').replaceChildren();$('badgeFile').value='';token='';records=[];partners=[];$('partner').replaceChildren();for(let k of ['linkBox','newPartner','priorDate'])$(k).value='';$('partnerDetails').textContent=$('log').textContent='';clearFiles();$('login').reset();$('details').textContent='';$('source').replaceChildren();$('targetDay').replaceChildren();$('summary').textContent='';$('otherName').textContent='';$('company').value='';$('tools').hidden=true}
 $('adminBtn').onclick=()=>{
  $('msg').style.cssText='';$('manager').showModal();$('login').hidden=demo;$('msg').textContent=demo?'미리보기 · 변경 내용은 새로고침하면 초기화됩니다.':'승인된 학원 관리자만 이용할 수 있습니다.'
  if(demo)loadAdmin()
@@ -185,7 +249,7 @@ async function loadAdmin(preferred=src()){
  if(!$('manager').open)return
  let plist=demo?mockPartners:await manage({op:'partners'})
  if(!$('manager').open)return
- records=rows;partners=plist;renderPartners($('partner').value);$('login').hidden=true;$('tools').hidden=false
+ records=rows;partners=plist;if(!demo)reviews();renderPartners($('partner').value);$('login').hidden=true;$('tools').hidden=false
  if(!demo)$('msg').textContent='창을 닫으면 다시 로그인해야 합니다.'
  $('source').replaceChildren(...days.map(d=>new Option(desc(d),d)))
  $('source').value=preferred||days.find(d=>Number(d.slice(5,7))===m+1)
@@ -269,17 +333,17 @@ function renderPartners(name){
  if(partners.some(x=>x.agency===name))$('partner').value=name
  showPartner()
 }
-function showPartner(){
+function showPartner(){$('badgeFile').value='';
  let p=partners.find(x=>x.agency===$('partner').value)
  $('log').textContent='';$('privateTools').hidden=!p;$('partnerDetails').textContent=''
  if(!p)return
- $('linkBox').value=demo?'미리보기에서는 전용 링크가 발급되지 않습니다.':location.origin+location.pathname+'#invite='+p.invite
+ $('linkBox').value=location.origin+location.pathname
  $('copyLink').disabled=$('rotate').disabled=demo
  $('approve').disabled=!p.review;$('priorDate').value=p.visited||'';$('priorDate').max=today()
  $('partnerDetails').textContent='누적 취소 '+p.cancellations+'회 · '+(p.review?'승인 필요':'정상')+(p.visited?'\n최근 방문 '+p.visited+' · 재방문 기준일 '+threeMonths(p.visited):'')+'\n진행 전 일정 '+(records.filter(r=>!r.closed&&!r.finished&&r.agency===p.agency).map(r=>r.slot).join(', ')||'없음')
 }
 $('partner').onchange=showPartner
-$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('linkBox').value);$('log').textContent='복사했습니다. 해당 기획사에만 전달해 주세요.'}catch{$('linkBox').select();$('log').textContent='선택된 주소를 복사해 주세요.'}}
+$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('linkBox').value);$('log').textContent='복사했습니다. 모든 기획사에 같은 주소를 보내 주세요.'}catch{$('linkBox').select();$('log').textContent='선택된 주소를 복사해 주세요.'}}
 const labels={prior:'이전 방문일 등록',rotate:'기존 링크 폐기 후 재발급',approve:'반복 취소 제한 해제',finish:'방문 완료',cancel:'예약 취소'}
 async function partnerAction(op){
  let company=op==='invite'?$('newPartner').value.trim():$('partner').value
@@ -340,4 +404,50 @@ for(let op of ['prior','approve','rotate','finish','history','invite'])$(op==='i
  }
 })()
 </script>
-</html>
+<script>
+async function reviews(){
+ try{
+ let rows=await manage({op:'list'},'aud_review')
+ if(!$('manager').open||!token)return
+ $('requestCount').textContent='담당자 승인 · 대기 '+rows.filter(x=>x.state==='pending').length+'건'
+ $('requests').replaceChildren()
+ for(let x of rows){
+ if(x.state==='disabled')continue
+ let box=document.createElement('p'),sel=document.createElement('select')
+ box.textContent=[x.linked||x.requested,x.mail,x.phone].join(' · ')
+ sel.append(new Option('신규 기획사로 등록',''),...partners.map(p=>new Option(p.agency,p.agency)))
+ sel.value=partners.find(p=>p.agency===x.requested)?.agency||''
+ function action(op,label){
+ let b=document.createElement('button');b.textContent=label
+ b.onclick=async()=>{
+ let company=op==='approve'?(sel.value||prompt('기존 기획사와 중복되지 않는지 확인하세요.',x.requested)):null
+ if(op==='approve'&&!company)return
+ if(!confirm(x.mail+' · '+(company||x.linked||x.requested)+' · '+label+'하시겠습니까? 승인 전 기존 연락처로 소속을 확인해 주세요.'))return
+ try{await manage({op,who:x.id,company},'aud_review');await loadAdmin()}catch{alert('기존 기획사명과 권한을 확인해 주세요.')}
+ };box.append(b)
+ }
+ if(x.state==='pending'){box.append(sel);action('approve','승인')}
+ action('disable',x.state==='pending'?'거절':'사용 중지')
+ $('requests').append(box)
+ }
+ }catch{$('requestCount').textContent='승인 목록 조회 실패 · 새로고침해 주세요.'}
+}
+async function badge(company,file){
+ try{
+ let picture=null
+ if(file){
+ let image=await createImageBitmap(file),canvas=document.createElement('canvas')
+ canvas.width=140;canvas.height=64
+ let k=Math.min(140/image.width,64/image.height),w=image.width*k,h=image.height*k
+ canvas.getContext('2d').drawImage(image,(140-w)/2,(64-h)/2,w,h)
+ picture=canvas.toDataURL();image.close()
+ }
+ if(!confirm(company+' 로고를 전체 일정에서 '+(file?'공개':'내리기')+' 처리할까요?'))return
+ if(!await manage({company,picture},'aud_badge'))throw Error()
+ await refresh();alert('반영되었습니다.')
+ }catch{alert('파일 형식과 관리자 권한을 확인해 주세요.')}
+}
+$('publishBadge').onclick=()=>{let file=$('badgeFile').files[0];if(file)badge($('partner').value,file);else alert('로고를 선택해 주세요.')}
+$('hideBadge').onclick=()=>badge($('partner').value,null)
+if(location.search==='?admin=1'&&!location.hash)$('adminBtn').click()
+</script></html>
